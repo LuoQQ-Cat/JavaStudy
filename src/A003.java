@@ -74,10 +74,11 @@ public static void print(int[] list){
         }
     System.out.print("平均借阅：");
     System.out.printf("%.2f",sum/list.length);
+    System.out.println();
     System.out.print("最多：");
-    System.out.println(list[list.length-1]);
-    System.out.print("最少：");
     System.out.println(list[0]);
+    System.out.print("最少：");
+    System.out.println(list[list.length-1]);
     System.out.print("借阅率：");
     System.out.printf("%.1f%%",(double) count/ list.length*100);
     System.out.println();
