@@ -1,5 +1,7 @@
 import java.util.*;
-import java.util.stream.Collectors;
+//import java.util.stream.Collectors;
+//        List<Integer>  list2 = Arrays.stream(list).boxed().collect(Collectors.toList());
+//        Collections.sort(list2,Collections.reverseOrder());
 
 public class A001 {
     public static void main(String[] args) {
@@ -26,7 +28,15 @@ public class A001 {
         }
         double avg = (double) sum/std_num;
         double percentage  = (double) sign/std_num;
-        Arrays.sort(list);
+        for (int i = 0; i < std_num; i++) {
+            for (int j = 0;j<std_num-1-i;j++){
+                if (list[j]>list[j+1]){
+                    int temp = list[j];
+                    list[j] = list[j+1];
+                    list[j+1] = temp;
+                }
+            }
+        }
         System.out.print("平均分：");
         System.out.printf("%.2f",avg);
         System.out.println();
@@ -35,8 +45,6 @@ public class A001 {
         System.out.print("及格率：");
         System.out.printf("%.1f%%",percentage*100);
         System.out.println();
-//        List<Integer>  list2 = Arrays.stream(list).boxed().collect(Collectors.toList());
-//        Collections.sort(list2,Collections.reverseOrder());
         System.out.print("降序：");
         for (int i = std_num-1; i >= 0; i--) {
             System.out.print(list[i]+" ");
