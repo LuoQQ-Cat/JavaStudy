@@ -121,7 +121,7 @@ public class A008 {
         System.out.printf("平均借阅为：%.1f%n",library.getAvg(books));
         System.out.println("最多 "+library.max_bro(books));
         System.out.println("最少 "+library.min_bro(books));
-        System.out.printf("借阅>=10 占比 %.1f%%%n",library.calPecentage(books));
+        System.out.printf("借阅≥10 占比 %.1f%%%n",library.calPecentage(books));
 
 
 
