@@ -7,12 +7,23 @@ public class A004 {
         private String name;
         private int[] scores;
 
-        public double getAvg() {
-            return avg;
+
+        public Student (String name ,int[] scores){
+            this.name = name;
+            this.scores = scores;
+
         }
 
-        public void setAvg(double avg) {
-            this.avg = avg;
+        //求平均分
+        public double getAverage() {
+            if (scores.length == 0) {
+                return -1;                  // 没成绩：给个哨兵值，降序排序时自然排到最后
+            }
+            int sum = 0;
+            for (int i = 0; i < scores.length; i++) {
+                sum += scores[i];
+            }
+            return sum / (double) scores.length;   // 注意 (double)，不然是整数除法，84.33 会变 84
         }
 
         public int[] getScores() {
@@ -31,7 +42,7 @@ public class A004 {
             this.name = name;
         }
 
-        private double avg;
+
 
     }
 
@@ -39,26 +50,12 @@ public class A004 {
 
     //接受一堆student,按分数从高到低打印
     public static class ScoreBoard{
-        //求平均分
-        public void avg(Student[] studentList){
-            for (int i = 0; i < studentList.length; i++) {
-                double sum = 0;
-                for (int j = 0; j <studentList[i].scores.length ; j++) {
-                    sum+=studentList[i].scores[j];
-                }
-                if (studentList[i].scores.length == 0){
-                    studentList[i].avg = -1;
-                    continue;
-                }
-                studentList[i].avg = sum/studentList[i].scores.length;
 
-            }
-        }
         public void sort(Student[] studentList){
            //手搓的冒泡排序
             for (int i = 0; i <studentList.length-1 ; i++) {
                 for (int j = 0; j <studentList.length-i-1 ; j++) {
-                    if (studentList[j].avg<studentList[j+1].avg){
+                    if (studentList[j].getAverage()<studentList[j+1].getAverage()){
                         Student temp = studentList[j];
                         studentList[j] = studentList[j+1];
                         studentList[j+1] = temp;
@@ -71,7 +68,7 @@ public class A004 {
                if (studentList[i].getScores().length == 0) {
                    System.out.println(studentList[i].getName() + " 无成绩");
                } else {
-                   System.out.printf("%s 平均分 %.1f%n", studentList[i].getName(), studentList[i].getAvg());
+                   System.out.printf("%s 平均分 %.1f%n", studentList[i].getName(), studentList[i].getAverage());
                }
            }
         }
@@ -90,23 +87,22 @@ public class A004 {
         Student[] studentList = new Student[num];
         //实例化学生数组
         for (int i = 0; i <num ; i++) {
-            studentList[i] = new Student();
+
             String line = scanner.nextLine();
             String[] parts = line.trim().split("\\s+");
-            studentList[i].setName(parts[0]) ;
-             studentList[i].scores = new int[parts.length-1];
-            for (int j = 1; j < parts.length; j++) {
-                studentList[i].scores[j-1] = Integer.parseInt(parts[j]);
-
+            String name = parts[0];
+            int[] scores = new int[parts.length-1];
+            for (int j = 1; j <parts.length ; j++) {
+                scores[j-1] = Integer.parseInt(parts[j]);
             }
+            studentList[i] = new Student(name,scores);
+
+
 
         }
 
         //求平均并排序
         ScoreBoard scoreBoard = new ScoreBoard();
-
-        scoreBoard.avg(studentList);
-
         scoreBoard.sort(studentList);
         scoreBoard.print(studentList);
     }
