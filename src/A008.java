@@ -94,7 +94,7 @@ public class A008 {
                     cnt++;
                 }
             }
-            return cnt/books.length;
+            return cnt/books.length*100;
         }
 
     }
